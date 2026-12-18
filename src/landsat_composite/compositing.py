@@ -36,8 +36,16 @@ def _read_aligned_bands(
 
         try:
             with rasterio.open(path) as src:
-                if src.count < 1:
-                    raise ValueError(f"No raster bands found in {path}")
+                if src.count != 1:
+                    raise ValueError(
+                        f"{name.upper()} input must be a single-band GeoTIFF; "
+                        f"found {src.count} bands in {path}."
+                    )
+                if src.crs is None:
+                    raise ValueError(
+                        f"{name.upper()} band has no CRS. Provide georeferenced "
+                        "rasters with a defined coordinate reference system."
+                    )
 
                 data = src.read(1, masked=True)
                 values = np.asarray(data.data, dtype=np.float32)
