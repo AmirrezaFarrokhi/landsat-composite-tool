@@ -1,5 +1,7 @@
 # Landsat Composite Tool
 
+![Tests](https://github.com/AmirrezaFarrokhi/landsat-composite-tool/actions/workflows/tests.yml/badge.svg)
+
 A Python command-line tool for creating **true-color** and **false-color (color-infrared)** composites from four aligned Landsat 8/9 raster bands.
 
 The tool reads the blue (B2), green (B3), red (B4), and near-infrared (B5) bands, applies a configurable percentile contrast stretch, and writes georeferenced RGBA GeoTIFFs and transparent-background PNG previews.
